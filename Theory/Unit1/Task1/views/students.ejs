@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>All Students</h2>
+
+    <ul>
+        <% students.forEach(student => { %>
+
+            <li>
+                <strong><%= student.name %></strong>
+                - <%= student.branch %>
+            </li>
+
+        <% }); %>
+    </ul>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
