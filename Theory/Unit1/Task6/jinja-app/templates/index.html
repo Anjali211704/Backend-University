@@ -1,37 +1,64 @@
+
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
     <title>{{ title }}</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+        }
+
+        img {
+            width: 120px;
+        }
+
+        .time {
+            background-color: #dbeafe;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>{{ title }}</h1>
+    <div class="card">
 
-    <h2>Student Details</h2>
+        <img src="/static/images/logo.svg"
+             alt="Backend Development Logo">
 
-    <p>
-        Name: {{ student.name }}
-    </p>
+        <h1>{{ title }}</h1>
 
-    <p>
-        Branch: {{ student.branch }}
-    </p>
+        <h2>Student Information</h2>
 
-    <p>
-        Semester: {{ student.semester }}
-    </p>
+        <p>Name: {{ student.name }}</p>
+        <p>Branch: {{ student.branch }}</p>
+        <p>Semester: {{ student.semester }}</p>
+
+        <div class="time">
+            <h3>Current Date and Time</h3>
+            <p>{{ now }}</p>
+        </div>
+
+        <p>Page rendered on the server using Jinja2.</p>
+
+    </div>
 
 </body>
-
 </html>

@@ -1,37 +1,42 @@
+
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
     <title><%= title %></title>
-
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
     <h1><%= title %></h1>
 
-    <h2>Student Details</h2>
+    <p>Student records rendered using EJS.</p>
 
-    <p>
-        Name: <%= student.name %>
-    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>Semester</th>
+            </tr>
+        </thead>
 
-    <p>
-        Branch: <%= student.branch %>
-    </p>
+        <tbody>
+            <% students.forEach((student, index) => { %>
 
-    <p>
-        Semester: <%= student.semester %>
-    </p>
+                <tr class="<%= index % 2 === 0 ? 'even' : 'odd' %>">
+                    <td><%= student.id %></td>
+                    <td><%= student.name %></td>
+                    <td><%= student.branch %></td>
+                    <td><%= student.semester %></td>
+                </tr>
+
+            <% }); %>
+        </tbody>
+    </table>
+
+    <a href="/about">About the Course</a>
 
 </body>
-
 </html>
