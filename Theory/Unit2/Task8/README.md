@@ -25,7 +25,7 @@ python main.py
 
 ### Database Relationship Output
 ### Database Creation
-![Relationship Output and DataBase Creation](screenshots/relationship_output and database_creation)
+![Relationship Output and Database Creation](Screenshots/relationship_output.png)
 
 ## Result
 
