@@ -1,0 +1,47 @@
+
+name: Task 16 CI-CD Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Theory/Unit4/Task16/main.py'
+      - 'Theory/Unit4/Task16/test_main.py'
+      - 'Theory/Unit4/Task16/requirements.txt'
+      - '.github/workflows/task16.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Theory/Unit4/Task16
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set Up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Automated Tests
+        run: python -m pytest -v
+
+      - name: Build Application Package
+        run: python -m zipfile -c fastapi-app.zip main.py requirements.txt
+
+      - name: Upload Application Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastapi-application
+          path: Theory/Unit4/Task16/fastapi-app.zip
