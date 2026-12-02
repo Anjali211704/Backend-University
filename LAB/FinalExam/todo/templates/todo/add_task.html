@@ -1,0 +1,44 @@
+
+{% extends 'todo/base.html' %}
+
+{% load static %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'todo/css/add_task.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Add a New Task</h2>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<form method="post" class="add-form">
+
+    {% csrf_token %}
+
+    <label for="title">Task Title</label>
+
+    <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Enter your task"
+        maxlength="200"
+        required
+    >
+
+    <button type="submit">Add Task</button>
+
+</form>
+
+<a href="{% url 'task_list' %}">Back to Task List</a>
+
+{% endblock %}
