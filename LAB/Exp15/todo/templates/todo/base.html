@@ -3,13 +3,23 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}My To-Do List{% endblock %}</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+    <title>
+        {% block title %}Task Tracker{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'todo/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
 </head>
 
 <body>
@@ -23,9 +33,12 @@
 
     </main>
 
-    <footer>
-        Experiment 15 | Django To-Do Application
-    </footer>
+    {% include 'todo/footer.html' %}
+
+    <script src="{% static 'todo/js/app.js' %}" defer></script>
+
+    {% block extra_js %}{% endblock %}
 
 </body>
+
 </html>

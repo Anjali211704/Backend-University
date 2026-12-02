@@ -119,3 +119,76 @@ Admin Panel: http://127.0.0.1:8000/admin/
 ## Result
 
 Successfully developed a Django To-Do application with CRUD operations and persistent SQLite database storage. Static files, template inheritance and reusable templates were also implemented as part of the lab assignment.
+
+## Experiment 15 – Part 2: Branded Responsive Task Tracker
+
+### Objective
+
+To extend the Django To-Do application using customized administration, reusable templates, static assets and responsive web design.
+
+### Additional Features
+
+- Customized Django Admin with list display, filtering, searching and inline editing.
+- Application configuration using AppConfig.
+- Reusable header and footer templates.
+- Static CSS, JavaScript and logo image.
+- Automatic input focus using JavaScript.
+- Delete confirmation.
+- Page-specific CSS using template blocks.
+- Responsive layout for desktop and mobile screens.
+
+### Difference Between admin.py and apps.py
+
+| admin.py | apps.py |
+|---|---|
+| Registers models in Django Admin. | Configures the Django application. |
+| Customizes the administrative interface. | Defines application metadata. |
+| Supports search, filtering and list display. | Supports application startup configuration. |
+
+### Difference Between extends and include
+
+| extends | include |
+|---|---|
+| Inherits the layout of a parent template. | Inserts a reusable template fragment. |
+| Uses blocks for page-specific content. | Reuses common components. |
+| Used for base.html inheritance. | Used for header.html and footer.html. |
+
+### Static Assets
+
+- CSS: todo/static/todo/css/
+- JavaScript: todo/static/todo/js/app.js
+- Image: todo/static/todo/images/logo.png
+
+### Part 2 Screenshots
+
+#### Upgraded Home Page
+
+![Upgraded Home](Screenshots/11_upgraded_home.png)
+
+#### Add Task Page
+
+![Add Task](Screenshots/12_upgraded_add_task.png)
+
+#### JavaScript Delete Confirmation
+
+![Delete Confirmation](Screenshots/13_delete_confirmation.png)
+
+#### Customized Admin Panel
+
+![Customized Admin](Screenshots/14_customized_admin.png)
+
+#### JavaScript Console
+
+![JavaScript Console](Screenshots/15_javascript_console.png)
+
+#### Static Assets Verification
+
+![Static Assets](Screenshots/16_static_assets_network.png)
+
+#### Mobile Responsiveness
+
+![Mobile Responsive](Screenshots/17_mobile_responsive.png)
+
+### Result
+
+Successfully extended the existing Django To-Do application into a branded and responsive Task Tracker using customized administration, reusable templates, CSS, JavaScript and static image assets.

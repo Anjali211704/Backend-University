@@ -151,3 +151,57 @@ footer {
         align-items: flex-start;
     }
 }
+/* Shared header */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 5%;
+    gap: 20px;
+}
+
+.site-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.site-title img {
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.site-footer {
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Responsive mobile layout */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .site-title {
+        font-size: 20px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+}

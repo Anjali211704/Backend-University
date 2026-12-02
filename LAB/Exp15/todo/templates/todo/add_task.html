@@ -1,7 +1,16 @@
 
 {% extends 'todo/base.html' %}
 
+{% load static %}
+
 {% block title %}Add Task{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'todo/css/add_task.css' %}">
+
+{% endblock %}
 
 {% block content %}
 
