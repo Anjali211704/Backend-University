@@ -9,6 +9,7 @@ This repository contains class implementations, laboratory experiments, assignme
 
 - [Theory](#theory)
 - [Laboratory](#laboratory)
+- [Final Examination](#final-examination)
 - [Assignments](#assignments)
 - [Published project portfolio](https://anjali211704.github.io/Backend-University/)
 
@@ -76,6 +77,14 @@ Backend-University/
 | Project | Description |
 | --- | --- |
 | [Task17](Theory/Unit5/Task17/) | Task 17 – Kafka Microservices |
+
+## Final Examination
+
+[Browse Final Examination](LAB/FinalExam/)
+
+| Project | Description |
+| --- | --- |
+| [FinalExam](LAB/FinalExam/) | Final Examination – Containerized Django Task Tracker |
 
 ## Laboratory
 
