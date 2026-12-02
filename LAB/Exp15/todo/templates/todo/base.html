@@ -1,36 +1,31 @@
 
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Task Tracker{% endblock %}</title>
+    <title>{% block title %}My To-Do List{% endblock %}</title>
 
-    <!-- Load CSS -->
-    <link rel="stylesheet" href="{% static 'todo/css/style.css' %}">
-
-    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
 </head>
 
 <body>
 
-    <!-- Reusable Header -->
     {% include 'todo/header.html' %}
 
     <main class="container">
+
         {% block content %}
         {% endblock %}
+
     </main>
 
-    <!-- Reusable Footer -->
-    {% include 'todo/footer.html' %}
-
-    <!-- Load JavaScript -->
-    <script src="{% static 'todo/js/app.js' %}" defer></script>
-
-    {% block extra_js %}{% endblock %}
+    <footer>
+        Experiment 15 | Django To-Do Application
+    </footer>
 
 </body>
 </html>

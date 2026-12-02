@@ -1,29 +1,30 @@
 
 {% extends 'todo/base.html' %}
 
-{% block title %}My Tasks{% endblock %}
+{% block title %}Task List{% endblock %}
 
 {% block content %}
 
-<div class="card">
-    <div class="page-heading">
-        <h2>My To-Do List</h2>
-        <a href="{% url 'add_task' %}" class="btn primary">
-            + Add Task
-        </a>
-    </div>
+<h2>My Tasks</h2>
 
-    <ul class="task-list">
-        {% for task in tasks %}
+<p>Organize and manage your daily activities.</p>
 
-            {% include 'todo/_task_item.html' %}
+<a class="button" href="{% url 'add_task' %}">
+    + Add New Task
+</a>
 
-        {% empty %}
-            <li class="empty-message">
-                No tasks yet. Add your first task!
-            </li>
-        {% endfor %}
-    </ul>
+<div class="task-list">
+
+    {% for task in tasks %}
+
+        {% include 'todo/_task_item.html' %}
+
+    {% empty %}
+
+        <p class="empty">No tasks yet. Add your first task!</p>
+
+    {% endfor %}
+
 </div>
 
 {% endblock %}

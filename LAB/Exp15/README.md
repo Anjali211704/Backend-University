@@ -1,129 +1,121 @@
-# Experiment 15: Django To-Do Application
+# Experiment 15 – Django To-Do Application
 
 ## Aim
-To develop a To-Do application using Django and SQLite that demonstrates CRUD operations, Django's MVT architecture, static file management, and reusable HTML templates.
 
-## Concepts Covered
-- Django project and application structure
-- Model-View-Template (MVT) architecture
-- Django ORM and SQLite database
-- URL routing and HTTP requests
-- Database migrations
-- CRUD operations
-- Django administration
-- CSRF protection
-- Static files and CSS
-- Template inheritance using `{% extends %}`
-- Reusable templates using `{% include %}`
+To develop a To-Do application using Django and SQLite, implement CRUD operations and demonstrate static files and reusable Django templates.
 
 ## Technologies Used
-- **Python:** Backend programming language
-- **Django:** Web framework
-- **SQLite:** Database
-- **HTML/CSS:** Frontend interface
-- **VS Code:** Development environment
 
-## Setup and Installation
+- Python
+- Django
+- SQLite
+- HTML5
+- CSS3
+- Django Template Language
 
-1. Open the Experiment 15 folder in VS Code.
-2. Create and activate a virtual environment.
-3. Install dependencies using:
+## Theory
 
-   `pip install -r requirements.txt`
+Django follows the Model-View-Template architecture.
 
-4. Apply database migrations:
+- Model: Defines the database structure.
+- View: Processes requests and performs application operations.
+- Template: Displays information to the user.
 
-   `python manage.py migrate`
+## Features
 
-5. Start the development server:
+- Add new tasks.
+- Display all tasks.
+- Mark tasks as completed or incomplete.
+- Delete tasks.
+- Persistent SQLite database storage.
+- Django administration panel.
+- External CSS using the static directory.
+- Template inheritance using extends.
+- Reusable templates using include.
 
-   `python manage.py runserver`
+## Django Commands Used
 
-6. Open `http://127.0.0.1:8000/` in a browser.
+| Command | Purpose |
+|---|---|
+| startproject | Creates a Django project |
+| startapp | Creates a Django application |
+| makemigrations | Generates database migration files |
+| migrate | Applies migrations to the database |
+| createsuperuser | Creates an administrator account |
+| check | Checks the project configuration |
+| runserver | Starts the development server |
+| findstatic | Locates static files |
 
-## File Structure
-
-- `todo_project/` — Project configuration and routing
-- `todo/models.py` — Task database model
-- `todo/views.py` — CRUD implementation
-- `todo/urls.py` — Application routes
-- `todo/admin.py` — Admin model registration
-- `todo/templates/todo/` — HTML templates
-- `todo/static/todo/` — CSS stylesheet
-- `manage.py` — Django command-line utility
-- `requirements.txt` — Python dependencies
-
-## Code and Route Explanation
-
-| Route | Function | Description |
-|---|---|---|
-| `/` | `task_list` | Displays all tasks |
-| `/add/` | `add_task` | Creates a new task |
-| `/toggle/<task_id>/` | `toggle_task` | Updates completion status |
-| `/delete/<task_id>/` | `delete_task` | Removes a task |
-| `/admin/` | Django Admin | Manages database records |
-
-## Additional Lab Assignment
+## Lab Assignment Implementation
 
 ### Static Files
-A CSS stylesheet is stored inside `todo/static/todo/`. Django's `{% load static %}` tag and `{% static %}` helper load this file into the HTML layout.
+
+The stylesheet is stored in todo/static/todo/style.css and loaded using Django's static template tag.
 
 ### Template Inheritance
-The `base.html` file defines the common page structure. Other templates use `{% extends %}` and `{% block %}` to reuse the layout.
 
-### Template Inclusion
-The `_task_item.html` template is reused inside `task_list.html` using `{% include %}`.
+A common base.html template was created. The task list and add task pages inherit the common layout using extends.
 
-## Expected Output
-The application provides a user interface to:
-- Add tasks
-- Display saved tasks
-- Mark tasks completed or incomplete
-- Delete tasks
-- Manage task records through Django Admin
+### Reusable Templates
 
-Tasks are stored persistently in SQLite.
+The header.html and _task_item.html templates are reused through the include template tag, making the application modular.
 
-## Learning Outcomes
-This experiment demonstrates how Django connects URL routes, views, models, HTML templates and static resources to create a functional database-driven web application.
+## How to Run
 
-## Conclusion
-A Django To-Do application was developed with CRUD operations using SQLite and Django ORM. The experiment also demonstrated static file serving, template inheritance, reusable components and Django administration.
+```bash
+pip install -r requirements.txt
+python manage.py makemigrations todo
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-## Additional Implementation — Experiment 15 (Version 2)
+Application: http://127.0.0.1:8000/
 
-### 1. Reusable Templates
-- Created `base.html` as the common page layout.
-- Created separate `header.html` and `footer.html` components.
-- Used `{% extends %}` for template inheritance.
-- Used `{% include %}` to reuse common components.
-- Implemented a page-specific `extra_js` block.
+Admin Panel: http://127.0.0.1:8000/admin/
 
-### 2. Static Files
-- Integrated external CSS for styling and responsive design.
-- Added JavaScript for input autofocus.
-- Implemented a task-title character counter.
-- Added a logo using Django's static file system.
+## Screenshots
 
-### 3. Django Admin Customization
-- Registered the Task model using `TaskAdmin`.
-- Added task search functionality.
-- Implemented completion-status filtering.
-- Enabled editing task completion status directly from the admin list.
+### Database Migrations
 
-### 4. Testing
-Verified CRUD operations, SQLite persistence, CSRF protection, reusable templates, static asset loading, and responsive layout.
+![Database Migrations](Screenshots/01_database_migrations.png)
 
-### 5. Output Screenshots
+### Home Page
 
-**Home Page**
+![Home Page](Screenshots/02_home_page.png)
 
-![Home Page](screenshots/home_page.png)
+### Create Task
 
-**Add Task Page**
+![Create Task](Screenshots/03_add_task.png)
 
-![Add Task](screenshots/add_task.png)
+### Task List
 
-**Django Admin**
+![Task List](Screenshots/04_task_list.png)
 
-![Admin Panel](screenshots/admin_panel.png)
+### Update Task
+
+![Completed Task](Screenshots/05_completed_task.png)
+
+### Delete Task
+
+![Delete Task](Screenshots/06_delete_task.png)
+
+### Database Persistence
+
+![Database Persistence](Screenshots/07_data_persistence.png)
+
+### Django Admin Panel
+
+![Admin Panel](Screenshots/08_admin_panel.png)
+
+### Static Files and Modular Templates
+
+![Modular Templates](Screenshots/09_modular_templates.png)
+
+### Template Inheritance
+
+![Template Inheritance](Screenshots/10_template_inheritance.png)
+
+## Result
+
+Successfully developed a Django To-Do application with CRUD operations and persistent SQLite database storage. Static files, template inheritance and reusable templates were also implemented as part of the lab assignment.
